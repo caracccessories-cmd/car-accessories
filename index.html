@@ -150,6 +150,9 @@
     cursor:pointer; border:2px solid transparent; transition:border-color .15s;
   }
   .feature-image:hover{border-color:var(--amber);}
+  .feature-image{padding:0; overflow:hidden;}
+  .feature-image img{width:100%; height:100%; min-height:220px; object-fit:cover; display:block;}
+  @media (max-width:720px){ .feature-image img{min-height:150px;} }
   .type-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:14px;}
   .type-card{
     background:#fff; border:1px solid var(--line); border-radius:4px; overflow:hidden;
@@ -326,8 +329,8 @@
   <div class="section">
     <div class="section-head"><span class="idx mono">01</span><h2>Best Car Floor Mats</h2><div class="section-rule"></div></div>
     <div class="feature-row">
-      <div class="feature-image" onclick="showProductPage('7D Car Floor Mats')">[ Main Floor Mat category image — click opens 7D Floor Mats page ]</div>
-      <div class="feature-image" onclick="showProductPage('7D Car Floor Mats')">[ Lifestyle / in-car shot of a fitted mat ]</div>
+      <div class="feature-image" onclick="showProductPage('7D Car Floor Mats')"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car2.jpg?raw=true" alt="Car Floor Mats"></div>
+      <div class="feature-image" onclick="showProductPage('7D Car Floor Mats')"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car3.jpg?raw=true" alt="Floor mat fitted in car"></div>
     </div>
     <div class="type-grid">
       <div class="type-card" onclick="showProductPage('7D Car Floor Mats')"><div class="thumb">7D image</div><div class="label">7D Car Floor Mats</div></div>
@@ -342,8 +345,8 @@
   <div class="section">
     <div class="section-head"><span class="idx mono">02</span><h2>Best Car Body Covers</h2><div class="section-rule"></div></div>
     <div class="feature-row">
-      <div class="feature-image" onclick="showHome()">[ Main Body Cover category image ]</div>
-      <div class="feature-image" onclick="showHome()">[ Cover fitted on a parked car ]</div>
+      <div class="feature-image" onclick="showHome()"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car4.jpg?raw=true" alt="Car Body Cover"></div>
+      <div class="feature-image" onclick="showHome()"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car5.jpg?raw=true" alt="Body cover fitted on parked car"></div>
     </div>
     <div class="type-grid">
       <div class="type-card" onclick="showProductPage('Alpha Series')"><div class="thumb">Alpha image</div><div class="label">Alpha Series</div></div>
@@ -358,8 +361,8 @@
   <div class="section">
     <div class="section-head"><span class="idx mono">03</span><h2>Best Car Sunshades</h2><div class="section-rule"></div></div>
     <div class="feature-row">
-      <div class="feature-image" onclick="showProductPage('Half Cut')">[ Main Sunshade category image ]</div>
-      <div class="feature-image" onclick="showProductPage('Half Cut')">[ Sunshade fitted on a windshield ]</div>
+      <div class="feature-image" onclick="showProductPage('Half Cut')"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car6.jpg?raw=true" alt="Car Sunshades"></div>
+      <div class="feature-image" onclick="showProductPage('Half Cut')"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car7.jpg?raw=true" alt="Sunshade fitted on windshield"></div>
     </div>
     <div class="type-grid" style="grid-template-columns:repeat(3,1fr);">
       <div class="type-card" onclick="showProductPage('Half Cut')"><div class="thumb">Half Cut image</div><div class="label">Half Cut</div></div>
