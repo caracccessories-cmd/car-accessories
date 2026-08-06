@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Car Accessories on Amazon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15181B;
+    --asphalt:#2A2E33;
+    --steel:#5C6B78;
+    --paper:#F3F1EC;
+    --amber:#FF8A1E;
+    --amber-dim:#E67300;
+    --line:#DFDAD0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Work Sans', sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:'Oswald', sans-serif; letter-spacing:0.02em; text-transform:uppercase;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit; text-decoration:none;}
+
+  /* ---------- NAV ---------- */
+  .navbar{
+    display:flex; align-items:center; gap:22px;
+    padding:14px 20px;
+    background:var(--ink);
+    color:var(--paper);
+    position:sticky; top:0; z-index:50;
+    flex-wrap:wrap;
+  }
+  .navbar-top{display:flex; align-items:center; gap:16px;}
+  .hamburger{
+    display:none; flex-direction:column; justify-content:center; gap:5px;
+    width:34px; height:34px; background:transparent; border:none; cursor:pointer; padding:0;
+    flex-shrink:0;
+  }
+  .hamburger span{display:block; width:100%; height:2px; background:var(--paper);}
+  .nav-links{display:flex; align-items:center; gap:22px; flex-wrap:wrap;}
+  .nav-item{
+    position:relative;
+    font-size:13px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase;
+    cursor:pointer; padding:6px 2px;
+    color:#C9C4B8;
+    transition:color .15s ease;
+  }
+  .nav-item:hover, .nav-item.active{color:var(--amber);}
+  .nav-item.home{color:var(--paper);}
+  .dropdown{
+    display:none; position:absolute; top:28px; left:0;
+    background:#fff; color:var(--ink); min-width:180px;
+    border:1px solid var(--line); box-shadow:0 10px 24px rgba(0,0,0,.18);
+    z-index:60;
+  }
+  .nav-item:hover .dropdown{display:block;}
+  .dropdown a{
+    display:block; padding:10px 14px; font-size:13px; font-weight:500;
+    text-transform:none; letter-spacing:0; border-bottom:1px solid var(--line);
+  }
+  .dropdown a:last-child{border-bottom:none;}
+  .dropdown a:hover{background:var(--paper); color:var(--amber-dim);}
+  .navbar .search-wrap{margin-left:auto; position:relative; width:260px; flex-shrink:0;}
+  .navbar input[type="text"]{
+    width:100%; padding:9px 12px 9px 34px; border-radius:3px; border:none;
+    background:#22262A; color:var(--paper); font-size:13px; font-family:'Work Sans';
+  }
+  .navbar input[type="text"]::placeholder{color:#7C8791;}
+  .navbar .search-wrap svg{position:absolute; left:11px; top:50%; transform:translateY(-50%); opacity:.6;}
+
+  /* ---- Mobile nav ---- */
+  @media (max-width: 860px){
+    .hamburger{display:flex;}
+    .navbar-top{width:100%; justify-content:space-between;}
+    .nav-links{
+      display:none; width:100%; flex-direction:column; align-items:stretch; gap:0;
+      margin-top:14px; border-top:1px solid #2E3237;
+    }
+    .navbar.menu-open .nav-links{display:flex;}
+    .nav-item{
+      padding:13px 4px; border-bottom:1px solid #2E3237; width:100%;
+    }
+    .nav-item .dropdown{
+      display:none; position:static; box-shadow:none; border:none; background:transparent;
+      margin-top:10px; min-width:0;
+    }
+    .nav-item.dd-open .dropdown{display:block;}
+    .nav-item:hover .dropdown{display:none;}
+    .nav-item.dd-open:hover .dropdown{display:block;}
+    .dropdown a{color:#C9C4B8; padding:10px 4px 10px 14px; border-bottom:1px solid #2E3237;}
+    .dropdown a:hover{background:transparent; color:var(--amber);}
+    .navbar .search-wrap{width:100%; margin-top:14px; margin-left:0;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; height:70vh; min-height:340px;
+    display:flex; align-items:center; justify-content:center; text-align:center;
+    background:
+      linear-gradient(180deg, rgba(21,24,27,.35), rgba(21,24,27,.75)),
+      repeating-linear-gradient(115deg, #1E2226 0px, #1E2226 2px, #24282D 2px, #24282D 40px);
+    overflow:hidden;
+    padding:0 16px;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; bottom:0; left:0; right:0; height:40%;
+    background:radial-gradient(ellipse at center bottom, rgba(255,138,30,.10), transparent 70%);
+  }
+  .hero-content{position:relative; z-index:2; padding:0 20px; max-width:760px; width:100%;}
+  .hero-eyebrow{
+    color:var(--amber); font-family:'JetBrains Mono'; font-size:clamp(10px,2.6vw,12px);
+    letter-spacing:0.2em; text-transform:uppercase; margin-bottom:16px;
+  }
+  .hero h1{
+    color:var(--paper); font-size:clamp(26px, 6vw, 56px); line-height:1.1;
+    text-shadow:0 4px 24px rgba(0,0,0,.4);
+  }
+  .hero p{
+    color:#D9D4C8; font-size:clamp(13px,3.4vw,16px); margin-top:18px; font-weight:400;
+    max-width:560px; margin-left:auto; margin-right:auto; line-height:1.6;
+  }
+  .hero-note{
+    margin-top:26px; font-family:'JetBrains Mono'; font-size:11px; color:#8B8A82;
+    border:1px dashed #4A4E52; display:inline-block; padding:8px 14px; border-radius:2px;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  .section{padding:48px 20px; max-width:1180px; margin:0 auto;}
+  .section-head{display:flex; align-items:baseline; gap:16px; margin-bottom:24px; flex-wrap:wrap;}
+  .section-head h2{font-size:clamp(20px,4.4vw,26px); color:var(--ink);}
+  .section-head .idx{font-family:'JetBrains Mono'; color:var(--amber-dim); font-size:13px;}
+  .section-rule{height:2px; background:var(--line); flex:1; margin-top:6px; min-width:24px;}
+
+  .feature-row{display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:stretch; margin-bottom:22px;}
+  .feature-image{
+    background:var(--asphalt); border-radius:4px; min-height:180px;
+    display:flex; align-items:center; justify-content:center;
+    color:#8B9199; font-family:'JetBrains Mono'; font-size:12px; text-align:center; padding:20px;
+    cursor:pointer; border:2px solid transparent; transition:border-color .15s;
+  }
+  .feature-image:hover{border-color:var(--amber);}
+  .type-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:14px;}
+  .type-card{
+    background:#fff; border:1px solid var(--line); border-radius:4px; overflow:hidden;
+    cursor:pointer; transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .type-card:hover{transform:translateY(-3px); box-shadow:0 10px 20px rgba(0,0,0,.08);}
+  .type-card .thumb{
+    height:90px; background:var(--paper); display:flex; align-items:center; justify-content:center;
+    color:var(--steel); font-family:'JetBrains Mono'; font-size:10px; border-bottom:1px solid var(--line);
+    text-align:center; padding:6px;
+  }
+  .type-card .label{padding:10px 10px; font-size:12px; font-weight:600; letter-spacing:.02em;}
+
+  @media (max-width: 900px){
+    .type-grid{grid-template-columns:repeat(3,1fr) !important;}
+  }
+  @media (max-width: 720px){
+    .feature-row{grid-template-columns:1fr;}
+    .feature-image{min-height:150px;}
+  }
+  @media (max-width: 560px){
+    .type-grid{grid-template-columns:repeat(2,1fr) !important;}
+    .section{padding:36px 16px;}
+  }
+
+  /* ---------- PRODUCT PAGE ---------- */
+  #product-page{display:none;}
+  .breadcrumb{
+    padding:16px 20px; font-family:'JetBrains Mono'; font-size:12px; color:var(--steel);
+    max-width:1180px; margin:0 auto;
+  }
+  .breadcrumb a{color:var(--amber-dim); cursor:pointer;}
+  .product-header{
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+    max-width:1180px; margin:0 auto; padding:0 20px 20px; flex-wrap:wrap;
+  }
+  .product-header h1{font-size:clamp(20px,4.6vw,28px);}
+  .page-search{position:relative; width:340px; max-width:100%; flex:1 1 260px;}
+  .page-search input{
+    width:100%; padding:11px 14px 11px 38px; border:1.5px solid var(--asphalt); border-radius:3px;
+    font-family:'Work Sans'; font-size:14px; background:#fff;
+  }
+  .page-search svg{position:absolute; left:12px; top:50%; transform:translateY(-50%); opacity:.55;}
+
+  .search-results{max-width:1180px; margin:0 auto; padding:0 20px 40px; display:none;}
+  .search-results.show{display:block;}
+  .search-results-label{font-family:'JetBrains Mono'; font-size:12px; color:var(--steel); margin-bottom:14px;}
+  .result-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:16px;}
+  .result-card{
+    background:#fff; border:1px solid var(--line); border-radius:4px; overflow:hidden; cursor:pointer;
+    transition:box-shadow .15s;
+  }
+  .result-card:hover{box-shadow:0 12px 24px rgba(0,0,0,.10);}
+  .result-card .thumb{height:120px; background:var(--paper); display:flex; align-items:center; justify-content:center; color:var(--steel); font-family:'JetBrains Mono'; font-size:11px; border-bottom:1px solid var(--line); text-align:center; padding:8px;}
+  .result-card .body{padding:12px;}
+  .result-card .name{font-size:13px; font-weight:600; margin-bottom:6px; line-height:1.3;}
+  .result-card .price{font-family:'JetBrains Mono'; color:var(--amber-dim); font-size:13px; font-weight:600;}
+
+  .default-listing{max-width:1180px; margin:0 auto; padding:0 20px 60px;}
+  .product-card{
+    display:grid; grid-template-columns:280px 1fr; gap:26px;
+    background:#fff; border:1px solid var(--line); border-radius:4px; padding:22px;
+    margin-bottom:22px;
+  }
+  .product-card .thumb{
+    background:var(--paper); border-radius:3px; min-height:200px;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--steel); font-family:'JetBrains Mono'; font-size:11px; text-align:center; padding:14px;
+  }
+  .product-card .info h3{font-size:17px; text-transform:none; letter-spacing:0; margin-bottom:8px;}
+  .product-card .info p{font-size:14px; color:#41474D; line-height:1.6; margin-bottom:14px;}
+  .spec-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;}
+  .spec-tag{
+    font-family:'JetBrains Mono'; font-size:11px; background:var(--paper);
+    border:1px solid var(--line); padding:5px 9px; border-radius:2px; color:var(--asphalt);
+  }
+  .price-tag{font-family:'JetBrains Mono'; font-size:19px; font-weight:600; color:var(--ink); margin-bottom:14px;}
+  .price-tag span{font-size:12px; color:var(--steel); font-weight:500; margin-left:6px;}
+  .amazon-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--amber); color:var(--ink); font-weight:700; font-size:13px;
+    padding:11px 20px; border-radius:3px; letter-spacing:.02em; text-transform:uppercase;
+    transition:background .15s;
+  }
+  .amazon-btn:hover{background:var(--amber-dim); color:#fff;}
+
+  .placeholder-note{
+    max-width:1180px; margin:0 auto; padding:0 20px 60px;
+    font-family:'JetBrains Mono'; font-size:12px; color:var(--steel);
+    border:1px dashed var(--line); padding:20px; border-radius:3px;
+  }
+
+  @media (max-width: 680px){
+    .product-card{grid-template-columns:1fr; gap:16px; padding:16px;}
+    .product-card .thumb{min-height:160px;}
+    .product-header{flex-direction:column; align-items:stretch;}
+    .page-search{width:100%;}
+    .result-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px;}
+  }
+
+  footer{
+    background:var(--ink); color:#8B8A82; text-align:center; padding:26px 16px;
+    font-family:'JetBrains Mono'; font-size:11px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== NAVBAR ========== -->
+<div class="navbar" id="navbar">
+  <div class="navbar-top">
+    <div class="nav-item home" onclick="showHome()">Home</div>
+    <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-links" id="navLinks">
+    <div class="nav-item" onclick="toggleDropdown(event, this)">Car Floor Mats
+      <div class="dropdown">
+        <a onclick="showProductPage('7D Car Floor Mats')">7D Car Floor Mats</a>
+        <a onclick="showProductPage('7D Classic Car Floor Mats')">7D Classic Car Floor Mats</a>
+        <a onclick="showProductPage('4.5D Car Floor Mats')">4.5D Car Floor Mats</a>
+        <a onclick="showProductPage('PVC Car Floor Mats')">PVC Car Floor Mats</a>
+        <a onclick="showProductPage('Grass Car Floor Mats')">Grass Car Floor Mats</a>
+      </div>
+    </div>
+    <div class="nav-item" onclick="toggleDropdown(event, this)">Car Body Cover
+      <div class="dropdown">
+        <a onclick="showProductPage('Alpha Series')">Alpha Series</a>
+        <a onclick="showProductPage('Jungle Series')">Jungle Series</a>
+        <a onclick="showProductPage('Beta Series')">Beta Series</a>
+        <a onclick="showProductPage('Waterproof Series')">Waterproof Series</a>
+        <a onclick="showProductPage('Dustproof Series')">Dustproof Series</a>
+      </div>
+    </div>
+    <div class="nav-item" onclick="toggleDropdown(event, this)">Car Sunshades
+      <div class="dropdown">
+        <a onclick="showProductPage('Half Cut')">Half Cut</a>
+        <a onclick="showProductPage('Zipper')">Zipper</a>
+        <a onclick="showProductPage('Fix - Z Black')">Fix - Z Black</a>
+      </div>
+    </div>
+    <div class="nav-item" onclick="toggleDropdown(event, this)">More
+      <div class="dropdown">
+        <a onclick="showProductPage('Door Visor')">Door Visor</a>
+        <a onclick="showProductPage('Arm Rest')">Arm Rest</a>
+        <a onclick="showProductPage('Cleaning Cloth')">Cleaning Cloth</a>
+        <a onclick="showProductPage('Seat Cushions')">Seat Cushions</a>
+        <a onclick="showProductPage('LED Lights')">LED Lights</a>
+        <a onclick="showProductPage('Four Wheeler')">Four Wheeler</a>
+        <a onclick="showProductPage('Two Wheeler')">Two Wheeler</a>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9C4B8" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="navSearch" placeholder="Search all accessories..." oninput="handleGlobalSearch(this.value)">
+    </div>
+  </div>
+</div>
+
+<!-- ========== HOME PAGE ========== -->
+<div id="home-page">
+
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Amazon Affiliate Picks · Updated Weekly</div>
+      <h1>India's Best Car Accessories — All in One Place</h1>
+      <p>Hand-picked floor mats, body covers, sunshades and more — search your car model and go straight to the exact product on Amazon.</p>
+      <div class="hero-note">[ Your own hero image goes here — replace this dark textured background ]</div>
+    </div>
+  </div>
+
+  <!-- FLOOR MATS SECTION -->
+  <div class="section">
+    <div class="section-head"><span class="idx mono">01</span><h2>Best Car Floor Mats</h2><div class="section-rule"></div></div>
+    <div class="feature-row">
+      <div class="feature-image" onclick="showProductPage('7D Car Floor Mats')">[ Main Floor Mat category image — click opens 7D Floor Mats page ]</div>
+      <div class="feature-image" onclick="showProductPage('7D Car Floor Mats')">[ Lifestyle / in-car shot of a fitted mat ]</div>
+    </div>
+    <div class="type-grid">
+      <div class="type-card" onclick="showProductPage('7D Car Floor Mats')"><div class="thumb">7D image</div><div class="label">7D Car Floor Mats</div></div>
+      <div class="type-card" onclick="showProductPage('7D Classic Car Floor Mats')"><div class="thumb">7D Classic image</div><div class="label">7D Classic Floor Mats</div></div>
+      <div class="type-card" onclick="showProductPage('4.5D Car Floor Mats')"><div class="thumb">4.5D image</div><div class="label">4.5D Floor Mats</div></div>
+      <div class="type-card" onclick="showProductPage('PVC Car Floor Mats')"><div class="thumb">PVC image</div><div class="label">PVC Floor Mats</div></div>
+      <div class="type-card" onclick="showProductPage('Grass Car Floor Mats')"><div class="thumb">Grass image</div><div class="label">Grass Floor Mats</div></div>
+    </div>
+  </div>
+
+  <!-- BODY COVER SECTION -->
+  <div class="section">
+    <div class="section-head"><span class="idx mono">02</span><h2>Best Car Body Covers</h2><div class="section-rule"></div></div>
+    <div class="feature-row">
+      <div class="feature-image" onclick="showHome()">[ Main Body Cover category image ]</div>
+      <div class="feature-image" onclick="showHome()">[ Cover fitted on a parked car ]</div>
+    </div>
+    <div class="type-grid">
+      <div class="type-card" onclick="showProductPage('Alpha Series')"><div class="thumb">Alpha image</div><div class="label">Alpha Series</div></div>
+      <div class="type-card" onclick="showProductPage('Jungle Series')"><div class="thumb">Jungle image</div><div class="label">Jungle Series</div></div>
+      <div class="type-card" onclick="showProductPage('Beta Series')"><div class="thumb">Beta image</div><div class="label">Beta Series</div></div>
+      <div class="type-card" onclick="showProductPage('Waterproof Series')"><div class="thumb">Waterproof image</div><div class="label">Waterproof Series</div></div>
+      <div class="type-card" onclick="showProductPage('Dustproof Series')"><div class="thumb">Dustproof image</div><div class="label">Dustproof Series</div></div>
+    </div>
+  </div>
+
+  <!-- SUNSHADES SECTION -->
+  <div class="section">
+    <div class="section-head"><span class="idx mono">03</span><h2>Best Car Sunshades</h2><div class="section-rule"></div></div>
+    <div class="feature-row">
+      <div class="feature-image" onclick="showProductPage('Half Cut')">[ Main Sunshade category image ]</div>
+      <div class="feature-image" onclick="showProductPage('Half Cut')">[ Sunshade fitted on a windshield ]</div>
+    </div>
+    <div class="type-grid" style="grid-template-columns:repeat(3,1fr);">
+      <div class="type-card" onclick="showProductPage('Half Cut')"><div class="thumb">Half Cut image</div><div class="label">Half Cut</div></div>
+      <div class="type-card" onclick="showProductPage('Zipper')"><div class="thumb">Zipper image</div><div class="label">Zipper</div></div>
+      <div class="type-card" onclick="showProductPage('Fix - Z Black')"><div class="thumb">Fix-Z Black image</div><div class="label">Fix - Z Black</div></div>
+    </div>
+  </div>
+
+  <!-- MORE ACCESSORIES SECTION -->
+  <div class="section">
+    <div class="section-head"><span class="idx mono">04</span><h2>More Car Accessories</h2><div class="section-rule"></div></div>
+    <div class="type-grid" style="grid-template-columns:repeat(4,1fr);">
+      <div class="type-card" onclick="showProductPage('Door Visor')"><div class="thumb">Door Visor image</div><div class="label">Door Visor</div></div>
+      <div class="type-card" onclick="showProductPage('Arm Rest')"><div class="thumb">Arm Rest image</div><div class="label">Arm Rest</div></div>
+      <div class="type-card" onclick="showProductPage('Cleaning Cloth')"><div class="thumb">Cleaning Cloth image</div><div class="label">Cleaning Cloth</div></div>
+      <div class="type-card" onclick="showProductPage('Seat Cushions')"><div class="thumb">Seat Cushions image</div><div class="label">Seat Cushions</div></div>
+      <div class="type-card" onclick="showProductPage('LED Lights')"><div class="thumb">LED Lights image</div><div class="label">LED Lights</div></div>
+      <div class="type-card" onclick="showProductPage('Four Wheeler')"><div class="thumb">Four Wheeler image</div><div class="label">Four Wheeler</div></div>
+      <div class="type-card" onclick="showProductPage('Two Wheeler')"><div class="thumb">Two Wheeler image</div><div class="label">Two Wheeler</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========== PRODUCT PAGE (reused template for every type) ========== -->
+<div id="product-page">
+  <div class="breadcrumb"><a onclick="showHome()">Home</a> &nbsp;/&nbsp; <span id="pp-crumb"></span></div>
+
+  <div class="product-header">
+    <h1 id="pp-title">7D Car Floor Mats</h1>
+    <div class="page-search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5C6B78" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="pageSearch" placeholder="Search your car model, e.g. Swift, Creta, black..." oninput="handlePageSearch(this.value)">
+    </div>
+  </div>
+
+  <!-- live search results -->
+  <div class="search-results" id="searchResults">
+    <div class="search-results-label mono" id="searchResultsLabel"></div>
+    <div class="result-grid" id="resultGrid"></div>
+  </div>
+
+  <!-- default listing shown before any search -->
+  <div class="default-listing" id="defaultListing"></div>
+
+  <div class="placeholder-note" id="emptyNote" style="display:none;">
+    No products added yet for this category. Once you share the Amazon affiliate links, images, prices and car-model keywords for this type, they'll appear here in the same card layout as the 7D Car Floor Mats page.
+  </div>
+</div>
+
+<footer>Demo layout — no live Amazon calls are made from this file. Replace placeholder blocks with your images, links and prices.</footer>
+
+<script>
+// ---------- MOBILE NAV ----------
+function toggleMobileMenu(){
+  document.getElementById('navbar').classList.toggle('menu-open');
+}
+function toggleDropdown(event, el){
+  if(window.innerWidth > 860) return; // desktop uses hover, no click toggle needed
+  event.stopPropagation();
+  const wasOpen = el.classList.contains('dd-open');
+  document.querySelectorAll('.nav-item.dd-open').forEach(n => n.classList.remove('dd-open'));
+  if(!wasOpen) el.classList.add('dd-open');
+}
+// close mobile menu after a link is tapped, and collapse it if window resizes to desktop
+document.addEventListener('click', function(e){
+  if(e.target.tagName === 'A' && e.target.closest('.dropdown')){
+    document.getElementById('navbar').classList.remove('menu-open');
+    document.querySelectorAll('.nav-item.dd-open').forEach(n => n.classList.remove('dd-open'));
+  }
+});
+window.addEventListener('resize', function(){
+  if(window.innerWidth > 860){
+    document.getElementById('navbar').classList.remove('menu-open');
+    document.querySelectorAll('.nav-item.dd-open').forEach(n => n.classList.remove('dd-open'));
+  }
+});
+
+// ---------- DEMO PRODUCT DATA (only 7D Car Floor Mats has sample data for now) ----------
+const PRODUCTS = {
+  "7D Car Floor Mats": [
+    {
+      name: "7D Car Floor Mat — Black (Universal Fit)",
+      keywords: ["7d", "floor mat", "black", "universal", "all car"],
+      link: "https://link.amazon/B0bHm5gaC",
+      desc: "Custom-fit 7D mats with raised edges to trap dust, mud and water. Heavy-duty non-slip base keeps them locked in place on any terrain."
+    },
+    {
+      name: "7D Car Floor Mat — Beige (Universal Fit)",
+      keywords: ["7d", "floor mat", "beige", "tan", "universal"],
+      link: "https://link.amazon/B0bHm5gaC",
+      desc: "Same 7D raised-edge protection in a lighter beige tone — a popular pick for cream and light-interior cars."
+    },
+    {
+      name: "7D Car Floor Mat — Tan Diamond Stitch",
+      keywords: ["7d", "floor mat", "tan", "diamond", "premium"],
+      link: "https://link.amazon/B0bHm5gaC",
+      desc: "Diamond-stitched premium finish with reinforced edges — built for daily wear while keeping the cabin looking sharp."
+    }
+  ],
+  "7D Classic Car Floor Mats": [
+    {
+      name: "7D Classic Floor Mat — Black",
+      keywords: ["7d classic", "floor mat", "black", "classic"],
+      link: "https://link.amazon/B0bHm5gaC",
+      desc: "Classic weave finish with the same raised-edge 7D protection — a slightly softer texture underfoot than the standard 7D range."
+    },
+    {
+      name: "7D Classic Floor Mat — Grey",
+      keywords: ["7d classic", "floor mat", "grey", "classic"],
+      link: "https://link.amazon/B0bHm5gaC",
+      desc: "A muted grey tone that blends into most factory interiors, with the durable rubber backing 7D mats are known for."
+    },
+    {
+      name: "7D Classic Floor Mat — Beige",
+      keywords: ["7d classic", "floor mat", "beige", "classic"],
+      link: "https://link.amazon/B0bHm5gaC",
+      desc: "Light beige classic-weave mat, easy to keep clean and a close match for cream and tan car interiors."
+    }
+  ],
+  "4.5D Car Floor Mats": [
+    {
+      name: "4.5D Car Floor Mat — Black",
+      keywords: ["4.5d", "floor mat", "black", "pvc"],
+      link: "https://link.amazon/B00vVcQFF",
+      desc: "A slimmer, budget-friendly profile than 7D mats while still offering solid coverage and a non-slip PVC base."
+    },
+    {
+      name: "4.5D Car Floor Mat — Tan",
+      keywords: ["4.5d", "floor mat", "tan", "pvc"],
+      link: "https://link.amazon/B00vVcQFF",
+      desc: "Same 4.5D build in a warmer tan shade, easy to wipe clean after muddy or rainy days."
+    },
+    {
+      name: "4.5D Car Floor Mat — Grey",
+      keywords: ["4.5d", "floor mat", "grey", "pvc"],
+      link: "https://link.amazon/B00vVcQFF",
+      desc: "A neutral grey option that suits most cabin colours, with edge lips to hold in dust and spills."
+    }
+  ],
+  "PVC Car Floor Mats": [
+    {
+      name: "PVC Car Floor Mat — Black",
+      keywords: ["pvc", "floor mat", "black"],
+      link: "https://link.amazon/B0bhnk9TD",
+      desc: "Lightweight, fully waterproof PVC mats that are simple to rinse and dry — a practical everyday choice."
+    },
+    {
+      name: "PVC Car Floor Mat — Transparent Edge",
+      keywords: ["pvc", "floor mat", "transparent", "clear"],
+      link: "https://link.amazon/B0bhnk9TD",
+      desc: "A clear-edge PVC mat that lets the original carpet colour show through while still protecting it from dirt."
+    },
+    {
+      name: "PVC Car Floor Mat — Grey",
+      keywords: ["pvc", "floor mat", "grey"],
+      link: "https://link.amazon/B0bhnk9TD",
+      desc: "Durable grey PVC mat built for daily wear, with a textured surface for better grip underfoot."
+    }
+  ],
+  "Grass Car Floor Mats": [
+    {
+      name: "Grass Car Floor Mat — Green",
+      keywords: ["grass", "floor mat", "green"],
+      link: "https://link.amazon/B0fcLcNsO",
+      desc: "A soft grass-texture mat with a fresh, distinctive look — cushioned underfoot and easy to shake clean."
+    },
+    {
+      name: "Grass Car Floor Mat — Dark Green",
+      keywords: ["grass", "floor mat", "dark green"],
+      link: "https://link.amazon/B0fcLcNsO",
+      desc: "A deeper green shade of the same grass-texture mat, popular for a more understated cabin look."
+    },
+    {
+      name: "Grass Car Floor Mat — Black Trim",
+      keywords: ["grass", "floor mat", "black trim"],
+      link: "https://link.amazon/B0fcLcNsO",
+      desc: "Grass-texture centre with a black trim border for a slightly more finished, tailored appearance."
+    }
+  ],
+
+  "Alpha Series": [
+    {
+      name: "Alpha Series Car Body Cover — Grey",
+      keywords: ["alpha", "body cover", "grey"],
+      link: "https://link.amazon/B0hNCjoAz",
+      desc: "Entry-level all-weather cover with a snug elastic hem and mirror pockets — solid everyday protection from dust and light rain."
+    },
+    {
+      name: "Alpha Series Car Body Cover — Silver",
+      keywords: ["alpha", "body cover", "silver"],
+      link: "https://link.amazon/B0hNCjoAz",
+      desc: "Same Alpha build in a silver tone that reflects heat well, keeping the cabin cooler under direct sun."
+    },
+    {
+      name: "Alpha Series Car Body Cover — Universal Fit",
+      keywords: ["alpha", "body cover", "universal"],
+      link: "https://link.amazon/B0hNCjoAz",
+      desc: "A stretch-fit design that adjusts to a wide range of hatchback and sedan body shapes without a custom order."
+    }
+  ],
+  "Jungle Series": [
+    {
+      name: "Jungle Series Car Body Cover — Camo Green",
+      keywords: ["jungle", "body cover", "camo", "green"],
+      link: "https://link.amazon/B02ewPwqj",
+      desc: "Heavy-duty cover with a distinctive jungle-camo finish, built for outdoor parking in dusty or bushy areas."
+    },
+    {
+      name: "Jungle Series Car Body Cover — Olive",
+      keywords: ["jungle", "body cover", "olive"],
+      link: "https://link.amazon/B02ewPwqj",
+      desc: "A muted olive variant of the Jungle series, offering the same rugged, tear-resistant outer layer."
+    },
+    {
+      name: "Jungle Series Car Body Cover — Dark Camo",
+      keywords: ["jungle", "body cover", "dark camo"],
+      link: "https://link.amazon/B02ewPwqj",
+      desc: "A darker camo pattern that hides dust build-up well between washes, suited to farmhouse or outdoor parking."
+    }
+  ],
+  "Beta Series": [
+    {
+      name: "Beta Series Car Body Cover — Black",
+      keywords: ["beta", "body cover", "black"],
+      link: "https://link.amazon/B0gJl4Eu2",
+      desc: "A mid-range cover with reinforced stitching at stress points, giving longer life than basic single-layer covers."
+    },
+    {
+      name: "Beta Series Car Body Cover — Grey",
+      keywords: ["beta", "body cover", "grey"],
+      link: "https://link.amazon/B0gJl4Eu2",
+      desc: "Same Beta build in grey — a practical everyday colour that doesn't show dust as quickly."
+    },
+    {
+      name: "Beta Series Car Body Cover — Blue",
+      keywords: ["beta", "body cover", "blue"],
+      link: "https://link.amazon/B0gJl4Eu2",
+      desc: "A blue-toned option in the Beta line, with the same buckle straps for a firm hold in windy weather."
+    }
+  ],
+  "Waterproof Series": [
+    {
+      name: "Waterproof Series Car Body Cover — Silver",
+      keywords: ["waterproof", "body cover", "silver", "rain"],
+      link: "https://link.amazon/B08LhIJXT",
+      desc: "Fully waterproof outer shell that seals out monsoon rain completely, with a breathable inner layer to stop moisture build-up."
+    },
+    {
+      name: "Waterproof Series Car Body Cover — Grey",
+      keywords: ["waterproof", "body cover", "grey", "rain"],
+      link: "https://link.amazon/B08LhIJXT",
+      desc: "Same waterproof shell in a grey finish, ideal for cars parked outdoors through the rainy season."
+    },
+    {
+      name: "Waterproof Series Car Body Cover — Black",
+      keywords: ["waterproof", "body cover", "black", "rain"],
+      link: "https://link.amazon/B08LhIJXT",
+      desc: "A darker waterproof option with taped seams at the seams most prone to leaking during heavy downpours."
+    }
+  ],
+  "Dustproof Series": [
+    {
+      name: "Dustproof Series Car Body Cover — Beige",
+      keywords: ["dustproof", "body cover", "beige", "dust"],
+      link: "https://link.amazon/B0a9NoQqq",
+      desc: "A tightly-woven fabric designed to keep fine dust out during long parking spells, without trapping heat underneath."
+    },
+    {
+      name: "Dustproof Series Car Body Cover — Grey",
+      keywords: ["dustproof", "body cover", "grey", "dust"],
+      link: "https://link.amazon/B0a9NoQqq",
+      desc: "Same dust-repelling weave in a grey shade that hides light surface dust between cleans."
+    },
+    {
+      name: "Dustproof Series Car Body Cover — White",
+      keywords: ["dustproof", "body cover", "white", "dust"],
+      link: "https://link.amazon/B0a9NoQqq",
+      desc: "A lighter-coloured dustproof cover that stays cooler in direct sun while keeping the body panels clean."
+    }
+  ],
+
+  "Half Cut": [
+    {
+      name: "Half Cut Car Sunshade — Front Windshield",
+      keywords: ["half cut", "sunshade", "front"],
+      link: "https://link.amazon/B0dGEM8Fy",
+      desc: "Covers the upper half of the windshield, cutting direct glare while still letting you see the road clearly."
+    },
+    {
+      name: "Half Cut Car Sunshade — Silver Foil",
+      keywords: ["half cut", "sunshade", "silver"],
+      link: "https://link.amazon/B0dGEM8Fy",
+      desc: "Reflective silver foil layer that bounces back heat, keeping the dashboard noticeably cooler when parked in the sun."
+    },
+    {
+      name: "Half Cut Car Sunshade — Foldable",
+      keywords: ["half cut", "sunshade", "foldable"],
+      link: "https://link.amazon/B0dGEM8Fy",
+      desc: "Folds down into a compact disc that fits easily in the glovebox or door pocket when not in use."
+    }
+  ],
+  "Zipper": [
+    {
+      name: "Zipper Car Sunshade — Front Set",
+      keywords: ["zipper", "sunshade", "front"],
+      link: "https://link.amazon/B0a2fAHau",
+      desc: "A zip-together design that joins both sides of the windshield shade for full edge-to-edge coverage with no gaps."
+    },
+    {
+      name: "Zipper Car Sunshade — Side Windows",
+      keywords: ["zipper", "sunshade", "side window"],
+      link: "https://link.amazon/B0a2fAHau",
+      desc: "Zip-fit shades for the side windows, blocking direct sun on passengers during long drives."
+    },
+    {
+      name: "Zipper Car Sunshade — Full Kit",
+      keywords: ["zipper", "sunshade", "kit"],
+      link: "https://link.amazon/B0a2fAHau",
+      desc: "A complete front and side zipper shade set for cars that need full-cabin heat protection."
+    }
+  ],
+  "Fix - Z Black": [
+    {
+      name: "Fix-Z Black Sunshade — Windshield",
+      keywords: ["fix z", "sunshade", "black"],
+      link: "https://link.amazon/B06BQBqbS",
+      desc: "A fixed-frame black sunshade that clips firmly onto the windshield edge and won't shift while driving up to it."
+    },
+    {
+      name: "Fix-Z Black Sunshade — Compact",
+      keywords: ["fix z", "sunshade", "compact", "black"],
+      link: "https://link.amazon/B06BQBqbS",
+      desc: "A smaller Fix-Z frame suited to hatchbacks with a narrower windshield."
+    },
+    {
+      name: "Fix-Z Black Sunshade — Extended",
+      keywords: ["fix z", "sunshade", "extended", "black"],
+      link: "https://link.amazon/B06BQBqbS",
+      desc: "An extended-width Fix-Z frame for SUVs and sedans with a wider windshield area."
+    }
+  ],
+
+  "Door Visor": [
+    {
+      name: "Car Door Visor — Smoke Black (Set of 4)",
+      keywords: ["door visor", "smoke", "black", "rain guard"],
+      link: "https://link.amazon/B06Lvb3Ec",
+      desc: "Lets you keep windows cracked open in light rain without water coming in — fits all four doors."
+    },
+    {
+      name: "Car Door Visor — Clear",
+      keywords: ["door visor", "clear", "rain guard"],
+      link: "https://link.amazon/B06Lvb3Ec",
+      desc: "A clear-tint version of the same visor, keeping the factory window look while still deflecting rain and wind."
+    },
+    {
+      name: "Car Door Visor — Injection Moulded",
+      keywords: ["door visor", "injection moulded", "premium"],
+      link: "https://link.amazon/B06Lvb3Ec",
+      desc: "A thicker, injection-moulded visor with a more precise fit than clip-on tape versions."
+    }
+  ],
+  "Arm Rest": [
+    {
+      name: "Car Center Console Arm Rest — Black",
+      keywords: ["arm rest", "console", "black"],
+      link: "https://link.amazon/B0j9eMzYL",
+      desc: "Adds cushioned support between the front seats, reducing shoulder and arm fatigue on longer drives."
+    },
+    {
+      name: "Car Arm Rest — Leatherette Grey",
+      keywords: ["arm rest", "leatherette", "grey"],
+      link: "https://link.amazon/B0j9eMzYL",
+      desc: "A grey leatherette finish that matches lighter interiors, with a soft foam core underneath."
+    },
+    {
+      name: "Car Arm Rest — Adjustable Height",
+      keywords: ["arm rest", "adjustable", "height"],
+      link: "https://link.amazon/B0j9eMzYL",
+      desc: "Height-adjustable base so drivers of different heights can set a comfortable resting position."
+    }
+  ],
+  "Cleaning Cloth": [
+    {
+      name: "Microfiber Car Cleaning Cloth — Pack of 3",
+      keywords: ["cleaning cloth", "microfiber", "wipe"],
+      link: "https://link.amazon/B0ihm9ygq",
+      desc: "Lint-free microfiber cloths for wiping the dashboard, glass, and paintwork without leaving scratch marks."
+    },
+    {
+      name: "Microfiber Car Cleaning Cloth — Large Size",
+      keywords: ["cleaning cloth", "microfiber", "large"],
+      link: "https://link.amazon/B0ihm9ygq",
+      desc: "A bigger cloth size that covers more surface per wipe, useful for full-body drying after a wash."
+    },
+    {
+      name: "Microfiber Car Cleaning Cloth — Interior Detailing Set",
+      keywords: ["cleaning cloth", "microfiber", "interior", "detailing"],
+      link: "https://link.amazon/B0ihm9ygq",
+      desc: "A softer weave suited to interior trim and touchscreen surfaces that scratch more easily."
+    }
+  ],
+  "Seat Cushions": [
+    {
+      name: "Car Seat Cushion — Memory Foam Black",
+      keywords: ["seat cushion", "memory foam", "black"],
+      link: "https://link.amazon/B02fcsTXZ",
+      desc: "Memory foam cushion that eases lower-back strain on long drives, with a non-slip base to stay in place."
+    },
+    {
+      name: "Car Seat Cushion — Breathable Mesh",
+      keywords: ["seat cushion", "mesh", "breathable"],
+      link: "https://link.amazon/B02fcsTXZ",
+      desc: "A mesh-topped cushion that stays cooler than standard foam on long summer drives."
+    },
+    {
+      name: "Car Seat Cushion — Lumbar Support Set",
+      keywords: ["seat cushion", "lumbar", "support"],
+      link: "https://link.amazon/B02fcsTXZ",
+      desc: "Paired seat-and-back cushion set for drivers who spend long hours behind the wheel."
+    }
+  ],
+  "LED Lights": [
+    {
+      name: "Car Interior LED Lights — Multicolor Strip",
+      keywords: ["led lights", "interior", "multicolor"],
+      link: "https://link.amazon/B030Ri5AQ",
+      desc: "App or remote-controlled ambient lighting strip that fits under the dashboard for a customised cabin look."
+    },
+    {
+      name: "Car LED Lights — White Footwell Kit",
+      keywords: ["led lights", "footwell", "white"],
+      link: "https://link.amazon/B030Ri5AQ",
+      desc: "Bright white footwell lighting that makes it easier to find things dropped in the cabin at night."
+    },
+    {
+      name: "Car LED Lights — Number Plate Kit",
+      keywords: ["led lights", "number plate"],
+      link: "https://link.amazon/B030Ri5AQ",
+      desc: "A brighter, longer-lasting LED replacement kit for factory number-plate bulbs."
+    }
+  ],
+  "Four Wheeler": [
+    {
+      name: "Four Wheeler Accessory Combo — Essentials Kit",
+      keywords: ["four wheeler", "car", "combo", "kit"],
+      link: "https://link.amazon/B03xaijML",
+      desc: "A bundled set of everyday four-wheeler essentials, useful as a starter kit for new car owners."
+    },
+    {
+      name: "Four Wheeler Accessory — Trunk Organiser",
+      keywords: ["four wheeler", "trunk", "organiser"],
+      link: "https://link.amazon/B03xaijML",
+      desc: "Keeps the boot tidy, with separate compartments so tools and emergency gear don't roll around."
+    },
+    {
+      name: "Four Wheeler Accessory — Dashboard Mount",
+      keywords: ["four wheeler", "dashboard", "mount"],
+      link: "https://link.amazon/B03xaijML",
+      desc: "A sturdy dashboard mount for phones or small gadgets, keeping them within easy reach while driving."
+    }
+  ],
+  "Two Wheeler": [
+    {
+      name: "Two Wheeler Accessory — Bike Cover",
+      keywords: ["two wheeler", "bike", "cover"],
+      link: "https://link.amazon/B03lAp99m",
+      desc: "A weatherproof cover that protects the bike from dust and light rain when parked outdoors."
+    },
+    {
+      name: "Two Wheeler Accessory — Phone Mount",
+      keywords: ["two wheeler", "bike", "phone mount"],
+      link: "https://link.amazon/B03lAp99m",
+      desc: "A vibration-resistant handlebar mount that keeps a phone secure over rough roads."
+    },
+    {
+      name: "Two Wheeler Accessory — Saddle Bag",
+      keywords: ["two wheeler", "bike", "saddle bag"],
+      link: "https://link.amazon/B03lAp99m",
+      desc: "A compact saddle bag for carrying tools, documents, or a rain poncho on the go."
+    }
+  ]
+};
+
+function renderDefaultListing(type){
+  const list = document.getElementById('defaultListing');
+  const emptyNote = document.getElementById('emptyNote');
+  const items = PRODUCTS[type];
+  list.innerHTML = "";
+  if(!items){
+    list.style.display = "none";
+    emptyNote.style.display = "block";
+    return;
+  }
+  emptyNote.style.display = "none";
+  list.style.display = "block";
+  items.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.innerHTML = `
+      <div class="thumb">[ Product image: ${p.name} ]</div>
+      <div class="info">
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+        <a class="amazon-btn" href="${p.link}" target="_blank" rel="noopener">Go through Amazon →</a>
+      </div>`;
+    list.appendChild(card);
+  });
+}
+
+function showProductPage(type){
+  document.getElementById('home-page').style.display = 'none';
+  document.getElementById('product-page').style.display = 'block';
+  document.getElementById('pp-title').textContent = type;
+  document.getElementById('pp-crumb').textContent = type;
+  document.getElementById('pageSearch').value = '';
+  document.getElementById('navSearch').value = '';
+  document.getElementById('searchResults').classList.remove('show');
+  window.scrollTo(0,0);
+  renderDefaultListing(type);
+}
+
+function showHome(){
+  document.getElementById('home-page').style.display = 'block';
+  document.getElementById('product-page').style.display = 'none';
+  window.scrollTo(0,0);
+}
+
+// flatten all products across all types for global search
+function allProductsFlat(){
+  let flat = [];
+  Object.keys(PRODUCTS).forEach(type => {
+    PRODUCTS[type].forEach(p => flat.push({...p, type}));
+  });
+  return flat;
+}
+
+function runSearch(query){
+  const q = query.trim().toLowerCase();
+  if(!q) return [];
+  return allProductsFlat().filter(p =>
+    p.keywords.some(k => k.includes(q) || q.includes(k)) ||
+    p.name.toLowerCase().includes(q)
+  );
+}
+
+function renderResults(results, containerIds){
+  const {resultsBox, label, grid} = containerIds;
+  if(!results.length){
+    resultsBox.classList.add('show');
+    label.textContent = "No matches found — try a different car model or keyword";
+    grid.innerHTML = "";
+    return;
+  }
+  resultsBox.classList.add('show');
+  label.textContent = `${results.length} product${results.length>1?'s':''} matched`;
+  grid.innerHTML = results.map(p => `
+    <div class="result-card" onclick="window.open('${p.link}','_blank')">
+      <div class="thumb">[ ${p.name} ]</div>
+      <div class="body">
+        <div class="name">${p.name}</div>
+      </div>
+    </div>`).join('');
+}
+
+function handlePageSearch(value){
+  const box = {
+    resultsBox: document.getElementById('searchResults'),
+    label: document.getElementById('searchResultsLabel'),
+    grid: document.getElementById('resultGrid')
+  };
+  const defaultListing = document.getElementById('defaultListing');
+  const emptyNote = document.getElementById('emptyNote');
+  if(!value.trim()){
+    box.resultsBox.classList.remove('show');
+    renderDefaultListing(document.getElementById('pp-title').textContent);
+    return;
+  }
+  defaultListing.style.display = 'none';
+  emptyNote.style.display = 'none';
+  renderResults(runSearch(value), box);
+}
+
+function handleGlobalSearch(value){
+  if(!value.trim()) return;
+  // global search always jumps to product-page view showing matched results across all categories
+  document.getElementById('home-page').style.display = 'none';
+  document.getElementById('product-page').style.display = 'block';
+  document.getElementById('pp-title').textContent = 'Search Results';
+  document.getElementById('pp-crumb').textContent = 'Search';
+  document.getElementById('defaultListing').style.display = 'none';
+  document.getElementById('emptyNote').style.display = 'none';
+  const box = {
+    resultsBox: document.getElementById('searchResults'),
+    label: document.getElementById('searchResultsLabel'),
+    grid: document.getElementById('resultGrid')
+  };
+  renderResults(runSearch(value), box);
+}
+</script>
+
+</body>
+</html>
