@@ -37,6 +37,11 @@
     flex-wrap:wrap;
   }
   .navbar-top{display:flex; align-items:center; gap:16px;}
+  .navbar-top-icons{display:none; align-items:center; gap:6px;}
+  .search-icon-btn{
+    display:none; align-items:center; justify-content:center;
+    width:34px; height:34px; background:transparent; border:none; cursor:pointer; padding:0;
+  }
   .hamburger{
     display:none; flex-direction:column; justify-content:center; gap:5px;
     width:34px; height:34px; background:transparent; border:none; cursor:pointer; padding:0;
@@ -68,38 +73,49 @@
   .dropdown a:hover{background:var(--paper); color:var(--amber-dim);}
   .navbar .search-wrap{margin-left:auto; position:relative; width:260px; flex-shrink:0;}
   .navbar input[type="text"]{
-    width:100%; padding:9px 12px 9px 34px; border-radius:3px; border:none;
-    background:#22262A; color:var(--paper); font-size:13px; font-family:'Work Sans';
+    width:100%; padding:9px 46px 9px 34px; border-radius:3px; border:none;
+    background:#22262A; color:var(--paper); font-size:16px; font-family:'Work Sans';
   }
   .navbar input[type="text"]::placeholder{color:#7C8791;}
   .navbar .search-wrap svg{position:absolute; left:11px; top:50%; transform:translateY(-50%); opacity:.6;}
+  .search-go-btn{
+    position:absolute; right:4px; top:4px; bottom:4px;
+    background:var(--amber); color:var(--ink); border:none; border-radius:2px;
+    font-weight:700; font-size:11px; text-transform:uppercase; letter-spacing:.03em;
+    padding:0 12px; cursor:pointer;
+  }
+  .search-go-btn:hover{background:var(--amber-dim); color:#fff;}
+  .search-go-btn.dark{background:var(--ink); color:#fff;}
+  .search-go-btn.dark:hover{background:var(--amber);}
 
   /* ---- Mobile nav ---- */
   @media (max-width: 860px){
-    .hamburger{display:none;}
-    .navbar-top{width:100%;}
+    .hamburger{display:flex;}
+    .navbar-top-icons{display:flex;}
+    .search-icon-btn{display:flex;}
+    .navbar-top{width:100%; justify-content:space-between;}
     .nav-links{
-      display:flex; width:100%; flex-direction:row; flex-wrap:wrap; align-items:center;
-      gap:4px 14px; margin-top:10px;
+      display:none; width:100%; flex-direction:column; align-items:stretch; gap:0;
+      margin-top:14px; border-top:1px solid #2E3237;
     }
+    .navbar.menu-open .nav-links{display:flex;}
     .nav-item{
-      padding:8px 2px; width:auto;
+      padding:13px 4px; border-bottom:1px solid #2E3237; width:100%;
     }
     .nav-item .dropdown{
-      display:none; position:absolute; top:32px; left:0; box-shadow:0 10px 24px rgba(0,0,0,.18);
-      border:1px solid var(--line); background:#fff; min-width:180px;
+      display:none; position:static; box-shadow:none; border:none; background:transparent;
+      margin-top:10px; min-width:0;
     }
     .nav-item.dd-open .dropdown{display:block;}
     .nav-item:hover .dropdown{display:none;}
     .nav-item.dd-open:hover .dropdown{display:block;}
-    .dropdown a{color:var(--ink); padding:10px 14px; border-bottom:1px solid var(--line);}
-    .dropdown a:hover{background:var(--paper); color:var(--amber-dim);}
-    .navbar .search-wrap{width:100%; margin-top:10px; margin-left:0;}
+    .dropdown a{color:#C9C4B8; padding:10px 4px 10px 14px; border-bottom:1px solid #2E3237;}
+    .dropdown a:hover{background:transparent; color:var(--amber);}
+    .navbar .search-wrap{width:100%; margin-top:14px; margin-left:0;}
   }
 
   @media (max-width: 480px){
-    .nav-links{gap:4px 10px;}
-    .nav-item{font-size:11.5px;}
+    .nav-item{font-size:12.5px;}
   }
 
   /* ---------- HERO ---------- */
@@ -134,6 +150,23 @@
     margin-top:26px; font-family:'JetBrains Mono'; font-size:11px; color:#8B8A82;
     border:1px dashed #4A4E52; display:inline-block; padding:8px 14px; border-radius:2px;
   }
+  .hero-content{position:relative; z-index:2; padding:0 20px; max-width:760px; width:100%;}
+  .hero-eyebrow{
+    color:var(--amber); font-family:'JetBrains Mono'; font-size:clamp(10px,2.6vw,12px);
+    letter-spacing:0.2em; text-transform:uppercase; margin-bottom:16px;
+  }
+  .hero h1{
+    color:var(--paper); font-size:clamp(26px, 6vw, 56px); line-height:1.1;
+    text-shadow:0 4px 24px rgba(0,0,0,.4);
+  }
+  .hero p{
+    color:#D9D4C8; font-size:clamp(13px,3.4vw,16px); margin-top:18px; font-weight:400;
+    max-width:560px; margin-left:auto; margin-right:auto; line-height:1.6;
+  }
+  .hero-note{
+    margin-top:26px; font-family:'JetBrains Mono'; font-size:11px; color:#8B8A82;
+    border:1px dashed #4A4E52; display:inline-block; padding:8px 14px; border-radius:2px;
+  }
 
   /* ---------- SECTIONS ---------- */
   .section{padding:48px 20px; max-width:1180px; margin:0 auto;}
@@ -144,15 +177,30 @@
 
   .feature-row{display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:stretch; margin-bottom:22px;}
   .feature-image{
-    background:var(--asphalt); border-radius:4px; min-height:180px;
+    background:var(--asphalt); border-radius:4px; aspect-ratio:3/2;
     display:flex; align-items:center; justify-content:center;
     color:#8B9199; font-family:'JetBrains Mono'; font-size:12px; text-align:center; padding:20px;
     cursor:pointer; border:2px solid transparent; transition:border-color .15s;
+    overflow:hidden;
   }
   .feature-image:hover{border-color:var(--amber);}
-  .feature-image{padding:0; overflow:hidden;}
-  .feature-image img{width:100%; height:100%; min-height:220px; object-fit:cover; display:block;}
-  @media (max-width:720px){ .feature-image img{min-height:150px;} }
+  .feature-image{position:relative;}
+  .feature-image img{width:100%; height:100%; object-fit:cover; display:block;}
+  .feature-caption{
+    position:absolute; inset:0; display:flex; align-items:flex-end; padding:18px;
+    background:linear-gradient(to top, rgba(21,24,27,.82) 0%, rgba(21,24,27,.35) 45%, transparent 75%);
+    opacity:0; transform:translateY(10px);
+    transition:opacity .35s ease, transform .35s ease;
+    pointer-events:none;
+  }
+  .feature-image:hover .feature-caption{opacity:1; transform:translateY(0);}
+  .feature-caption span{
+    color:#fff; font-family:'Oswald', sans-serif; font-size:15px; letter-spacing:.03em;
+    text-transform:uppercase; font-weight:600;
+  }
+  @media (max-width: 860px){
+    .feature-caption{opacity:1; transform:translateY(0); background:linear-gradient(to top, rgba(21,24,27,.75) 0%, transparent 70%);}
+  }
   .type-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:14px;}
   .type-card{
     background:#fff; border:1px solid var(--line); border-radius:4px; overflow:hidden;
@@ -160,10 +208,11 @@
   }
   .type-card:hover{transform:translateY(-3px); box-shadow:0 10px 20px rgba(0,0,0,.08);}
   .type-card .thumb{
-    height:90px; background:var(--paper); display:flex; align-items:center; justify-content:center;
+    aspect-ratio:1/1; background:var(--paper); display:flex; align-items:center; justify-content:center;
     color:var(--steel); font-family:'JetBrains Mono'; font-size:10px; border-bottom:1px solid var(--line);
-    text-align:center; padding:6px;
+    text-align:center; padding:6px; overflow:hidden;
   }
+  .type-card .thumb img{width:100%; height:100%; object-fit:cover; display:block;}
   .type-card .label{padding:10px 10px; font-size:12px; font-weight:600; letter-spacing:.02em;}
 
   @media (max-width: 900px){
@@ -171,7 +220,6 @@
   }
   @media (max-width: 720px){
     .feature-row{grid-template-columns:1fr;}
-    .feature-image{min-height:150px;}
   }
   @media (max-width: 560px){
     .type-grid{grid-template-columns:repeat(2,1fr) !important;}
@@ -192,8 +240,8 @@
   .product-header h1{font-size:clamp(20px,4.6vw,28px);}
   .page-search{position:relative; width:340px; max-width:100%; flex:1 1 260px;}
   .page-search input{
-    width:100%; padding:11px 14px 11px 38px; border:1.5px solid var(--asphalt); border-radius:3px;
-    font-family:'Work Sans'; font-size:14px; background:#fff;
+    width:100%; padding:11px 56px 11px 38px; border:1.5px solid var(--asphalt); border-radius:3px;
+    font-family:'Work Sans'; font-size:16px; background:#fff;
   }
   .page-search svg{position:absolute; left:12px; top:50%; transform:translateY(-50%); opacity:.55;}
 
@@ -206,7 +254,8 @@
     transition:box-shadow .15s;
   }
   .result-card:hover{box-shadow:0 12px 24px rgba(0,0,0,.10);}
-  .result-card .thumb{height:120px; background:var(--paper); display:flex; align-items:center; justify-content:center; color:var(--steel); font-family:'JetBrains Mono'; font-size:11px; border-bottom:1px solid var(--line); text-align:center; padding:8px;}
+  .result-card .thumb{height:120px; background:var(--paper); display:flex; align-items:center; justify-content:center; color:var(--steel); font-family:'JetBrains Mono'; font-size:11px; border-bottom:1px solid var(--line); text-align:center; padding:8px; overflow:hidden;}
+  .result-card .thumb img{width:100%; height:100%; object-fit:cover; display:block;}
   .result-card .body{padding:12px;}
   .result-card .name{font-size:13px; font-weight:600; margin-bottom:6px; line-height:1.3;}
   .result-card .price{font-family:'JetBrains Mono'; color:var(--amber-dim); font-size:13px; font-weight:600;}
@@ -218,10 +267,11 @@
     margin-bottom:22px;
   }
   .product-card .thumb{
-    background:var(--paper); border-radius:3px; min-height:200px;
+    background:var(--paper); border-radius:3px; aspect-ratio:1/1; overflow:hidden;
     display:flex; align-items:center; justify-content:center;
     color:var(--steel); font-family:'JetBrains Mono'; font-size:11px; text-align:center; padding:14px;
   }
+  .product-card .thumb img{width:100%; height:100%; object-fit:cover; display:block;}
   .product-card .info h3{font-size:17px; text-transform:none; letter-spacing:0; margin-bottom:8px;}
   .product-card .info p{font-size:14px; color:#41474D; line-height:1.6; margin-bottom:14px;}
   .spec-row{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;}
@@ -247,7 +297,6 @@
 
   @media (max-width: 680px){
     .product-card{grid-template-columns:1fr; gap:16px; padding:16px;}
-    .product-card .thumb{min-height:160px;}
     .product-header{flex-direction:column; align-items:stretch;}
     .page-search{width:100%;}
     .result-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px;}
@@ -265,9 +314,14 @@
 <div class="navbar" id="navbar">
   <div class="navbar-top">
     <div class="nav-item home" onclick="showHome()">Home</div>
-    <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Toggle menu">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="navbar-top-icons">
+      <button class="search-icon-btn" id="mobileSearchBtn" onclick="openMobileSearch()" aria-label="Search">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#F3F1EC" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button class="hamburger" id="hamburgerBtn" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </div>
   <div class="nav-links" id="navLinks">
     <div class="nav-item" onclick="toggleDropdown(event, this)">Car Floor Mats
@@ -308,7 +362,8 @@
     </div>
     <div class="search-wrap">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9C4B8" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="text" id="navSearch" placeholder="Search all accessories..." oninput="handleGlobalSearch(this.value)">
+      <input type="text" id="navSearch" placeholder="Search all accessories..." oninput="handleGlobalSearch(this.value)" onkeydown="if(event.key==='Enter'){handleGlobalSearch(this.value);}">
+      <button type="button" class="search-go-btn" onclick="handleGlobalSearch(document.getElementById('navSearch').value)">Go</button>
     </div>
   </div>
 </div>
@@ -329,15 +384,15 @@
   <div class="section">
     <div class="section-head"><span class="idx mono">01</span><h2>Best Car Floor Mats</h2><div class="section-rule"></div></div>
     <div class="feature-row">
-      <div class="feature-image" onclick="showProductPage('7D Car Floor Mats')"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car2.jpg?raw=true" alt="Car Floor Mats"></div>
-      <div class="feature-image" onclick="showProductPage('7D Car Floor Mats')"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car3.jpg?raw=true" alt="Floor mat fitted in car"></div>
+      <div class="feature-image" onclick="showProductPage('7D Car Floor Mats')"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car2.jpg?raw=true" alt="Car Floor Mats"><div class="feature-caption"><span>Explore All Car Floor Mats</span></div></div>
+      <div class="feature-image" onclick="showProductPage('7D Car Floor Mats')"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car3.jpg?raw=true" alt="Floor mat fitted in car"><div class="feature-caption"><span>See How It Fits Inside Your Car</span></div></div>
     </div>
     <div class="type-grid">
-      <div class="type-card" onclick="showProductPage('7D Car Floor Mats')"><div class="thumb">7D image</div><div class="label">7D Car Floor Mats</div></div>
-      <div class="type-card" onclick="showProductPage('7D Classic Car Floor Mats')"><div class="thumb">7D Classic image</div><div class="label">7D Classic Floor Mats</div></div>
-      <div class="type-card" onclick="showProductPage('4.5D Car Floor Mats')"><div class="thumb">4.5D image</div><div class="label">4.5D Floor Mats</div></div>
-      <div class="type-card" onclick="showProductPage('PVC Car Floor Mats')"><div class="thumb">PVC image</div><div class="label">PVC Floor Mats</div></div>
-      <div class="type-card" onclick="showProductPage('Grass Car Floor Mats')"><div class="thumb">Grass image</div><div class="label">Grass Floor Mats</div></div>
+      <div class="type-card" onclick="showProductPage('7D Car Floor Mats')"><div class="thumb"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car8.jpg?raw=true" alt="7D Car Floor Mats"></div><div class="label">7D Car Floor Mats</div></div>
+      <div class="type-card" onclick="showProductPage('7D Classic Car Floor Mats')"><div class="thumb"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car9.jpg?raw=true" alt="7D Classic Car Floor Mats"></div><div class="label">7D Classic Floor Mats</div></div>
+      <div class="type-card" onclick="showProductPage('4.5D Car Floor Mats')"><div class="thumb"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car10.jpg?raw=true" alt="4.5D Car Floor Mats"></div><div class="label">4.5D Floor Mats</div></div>
+      <div class="type-card" onclick="showProductPage('PVC Car Floor Mats')"><div class="thumb"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car11.jpg?raw=true" alt="PVC Car Floor Mats"></div><div class="label">PVC Floor Mats</div></div>
+      <div class="type-card" onclick="showProductPage('Grass Car Floor Mats')"><div class="thumb"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car12.jpg?raw=true" alt="Grass Car Floor Mats"></div><div class="label">Grass Floor Mats</div></div>
     </div>
   </div>
 
@@ -345,14 +400,14 @@
   <div class="section">
     <div class="section-head"><span class="idx mono">02</span><h2>Best Car Body Covers</h2><div class="section-rule"></div></div>
     <div class="feature-row">
-      <div class="feature-image" onclick="showHome()"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car4.jpg?raw=true" alt="Car Body Cover"></div>
-      <div class="feature-image" onclick="showHome()"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car5.jpg?raw=true" alt="Body cover fitted on parked car"></div>
+      <div class="feature-image" onclick="showHome()"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car4.jpg?raw=true" alt="Car Body Cover"><div class="feature-caption"><span>Explore All Car Body Covers</span></div></div>
+      <div class="feature-image" onclick="showHome()"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car5.jpg?raw=true" alt="Body cover fitted on parked car"><div class="feature-caption"><span>Protection For Every Weather</span></div></div>
     </div>
     <div class="type-grid">
-      <div class="type-card" onclick="showProductPage('Alpha Series')"><div class="thumb">Alpha image</div><div class="label">Alpha Series</div></div>
-      <div class="type-card" onclick="showProductPage('Jungle Series')"><div class="thumb">Jungle image</div><div class="label">Jungle Series</div></div>
-      <div class="type-card" onclick="showProductPage('Beta Series')"><div class="thumb">Beta image</div><div class="label">Beta Series</div></div>
-      <div class="type-card" onclick="showProductPage('Waterproof Series')"><div class="thumb">Waterproof image</div><div class="label">Waterproof Series</div></div>
+      <div class="type-card" onclick="showProductPage('Alpha Series')"><div class="thumb"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car13.jpg?raw=true" alt="Alpha Series"></div><div class="label">Alpha Series</div></div>
+      <div class="type-card" onclick="showProductPage('Jungle Series')"><div class="thumb"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car14.jpg?raw=true" alt="Jungle Series"></div><div class="label">Jungle Series</div></div>
+      <div class="type-card" onclick="showProductPage('Beta Series')"><div class="thumb"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car15.jpg?raw=true" alt="Beta Series"></div><div class="label">Beta Series</div></div>
+      <div class="type-card" onclick="showProductPage('Waterproof Series')"><div class="thumb"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car16.jpg?raw=true" alt="Waterproof Series"></div><div class="label">Waterproof Series</div></div>
       <div class="type-card" onclick="showProductPage('Dustproof Series')"><div class="thumb">Dustproof image</div><div class="label">Dustproof Series</div></div>
     </div>
   </div>
@@ -361,8 +416,8 @@
   <div class="section">
     <div class="section-head"><span class="idx mono">03</span><h2>Best Car Sunshades</h2><div class="section-rule"></div></div>
     <div class="feature-row">
-      <div class="feature-image" onclick="showProductPage('Half Cut')"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car6.jpg?raw=true" alt="Car Sunshades"></div>
-      <div class="feature-image" onclick="showProductPage('Half Cut')"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car7.jpg?raw=true" alt="Sunshade fitted on windshield"></div>
+      <div class="feature-image" onclick="showProductPage('Half Cut')"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car6.jpg?raw=true" alt="Car Sunshades"><div class="feature-caption"><span>Explore All Car Sunshades</span></div></div>
+      <div class="feature-image" onclick="showProductPage('Half Cut')"><img src="https://github.com/caracccessories-cmd/car-accessories/blob/main/images/car7.jpg?raw=true" alt="Sunshade fitted on windshield"><div class="feature-caption"><span>Keep Your Cabin Cool</span></div></div>
     </div>
     <div class="type-grid" style="grid-template-columns:repeat(3,1fr);">
       <div class="type-card" onclick="showProductPage('Half Cut')"><div class="thumb">Half Cut image</div><div class="label">Half Cut</div></div>
@@ -395,7 +450,8 @@
     <h1 id="pp-title">7D Car Floor Mats</h1>
     <div class="page-search">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#5C6B78" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="text" id="pageSearch" placeholder="Search your car model, e.g. Swift, Creta, black..." oninput="handlePageSearch(this.value)">
+      <input type="text" id="pageSearch" placeholder="Search your car model, e.g. Swift, Creta, black..." oninput="handlePageSearch(this.value)" onkeydown="if(event.key==='Enter'){handlePageSearch(this.value);}">
+      <button type="button" class="search-go-btn dark" onclick="handlePageSearch(document.getElementById('pageSearch').value)">Go</button>
     </div>
   </div>
 
@@ -419,6 +475,17 @@
 // ---------- MOBILE NAV ----------
 function toggleMobileMenu(){
   document.getElementById('navbar').classList.toggle('menu-open');
+}
+function openMobileSearch(){
+  const navbar = document.getElementById('navbar');
+  navbar.classList.add('menu-open');
+  setTimeout(() => {
+    const input = document.getElementById('navSearch');
+    if(input){
+      input.scrollIntoView({behavior:'smooth', block:'center'});
+      input.focus();
+    }
+  }, 100);
 }
 function toggleDropdown(event, el){
   if(window.innerWidth > 860) return; // desktop uses hover, no click toggle needed
@@ -864,7 +931,7 @@ function renderDefaultListing(type){
     const card = document.createElement('div');
     card.className = 'product-card';
     card.innerHTML = `
-      <div class="thumb">[ Product image: ${p.name} ]</div>
+      <div class="thumb">${p.image ? `<img src="${p.image}" alt="${p.name}">` : `[ Product image: ${p.name} ]`}</div>
       <div class="info">
         <h3>${p.name}</h3>
         <p>${p.desc}</p>
@@ -922,7 +989,7 @@ function renderResults(results, containerIds){
   label.textContent = `${results.length} product${results.length>1?'s':''} matched`;
   grid.innerHTML = results.map(p => `
     <div class="result-card" onclick="window.open('${p.link}','_blank')">
-      <div class="thumb">[ ${p.name} ]</div>
+      <div class="thumb">${p.image ? `<img src="${p.image}" alt="${p.name}">` : `[ ${p.name} ]`}</div>
       <div class="body">
         <div class="name">${p.name}</div>
       </div>
@@ -948,7 +1015,12 @@ function handlePageSearch(value){
 }
 
 function handleGlobalSearch(value){
-  if(!value.trim()) return;
+  if(!value.trim()){
+    // if the box is cleared, go back to the normal homepage view
+    document.getElementById('searchResults').classList.remove('show');
+    showHome();
+    return;
+  }
   // global search always jumps to product-page view showing matched results across all categories
   document.getElementById('home-page').style.display = 'none';
   document.getElementById('product-page').style.display = 'block';
@@ -963,6 +1035,19 @@ function handleGlobalSearch(value){
   };
   renderResults(runSearch(value), box);
 }
+
+// Extra safety net so search reliably fires on every mobile keyboard/browser,
+// even if the inline oninput attribute is ever blocked or delayed.
+document.addEventListener('DOMContentLoaded', function(){
+  const nav = document.getElementById('navSearch');
+  const page = document.getElementById('pageSearch');
+  if(nav){
+    ['input','keyup','change'].forEach(evt => nav.addEventListener(evt, () => handleGlobalSearch(nav.value)));
+  }
+  if(page){
+    ['input','keyup','change'].forEach(evt => page.addEventListener(evt, () => handlePageSearch(page.value)));
+  }
+});
 </script>
 
 </body>
