@@ -1078,8 +1078,24 @@ function renderDefaultListing(type){
 }
 
 let lastCategoryType = null;
+let suppressHashUpdate = false;
 
-function showProductPage(type){
+// ---------- URL ROUTING (so every page/product has its own shareable link) ----------
+function slugify(str){
+  return String(str).toLowerCase().trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+}
+function findCategoryBySlug(slug){
+  return Object.keys(PRODUCTS).find(k => slugify(k) === slug);
+}
+function setHash(hash){
+  suppressHashUpdate = true;
+  location.hash = hash;
+  setTimeout(() => { suppressHashUpdate = false; }, 0);
+}
+
+function showProductPage(type, skipHash){
   document.getElementById('home-page').style.display = 'none';
   document.getElementById('product-page').style.display = 'block';
   document.getElementById('product-detail-page').style.display = 'none';
@@ -1092,18 +1108,20 @@ function showProductPage(type){
   document.querySelectorAll('.nav-item.dd-open').forEach(n => n.classList.remove('dd-open'));
   window.scrollTo(0,0);
   renderDefaultListing(type);
+  if(!skipHash) setHash('category/' + slugify(type));
 }
 
-function showHome(){
+function showHome(skipHash){
   document.getElementById('home-page').style.display = 'block';
   document.getElementById('product-page').style.display = 'none';
   document.getElementById('product-detail-page').style.display = 'none';
   document.getElementById('navbar').classList.remove('menu-open');
   document.querySelectorAll('.nav-item.dd-open').forEach(n => n.classList.remove('dd-open'));
   window.scrollTo(0,0);
+  if(!skipHash) setHash('');
 }
 
-function showProductDetail(type, idx){
+function showProductDetail(type, idx, skipHash){
   const p = PRODUCTS[type] && PRODUCTS[type][idx];
   if(!p) return;
   lastCategoryType = type;
@@ -1163,6 +1181,7 @@ function showProductDetail(type, idx){
   });
 
   window.scrollTo(0,0);
+  if(!skipHash) setHash('product/' + slugify(type) + '/' + idx);
 }
 
 function backToCategoryFromDetail(){
@@ -1172,6 +1191,33 @@ function backToCategoryFromDetail(){
     showHome();
   }
 }
+
+// Reads the current URL hash and shows the matching page — used on first load
+// and whenever the hash changes (e.g. person pastes/opens a shared product link).
+function handleRoute(){
+  const hash = location.hash.replace(/^#/, '');
+  if(!hash){
+    showHome(true);
+    return;
+  }
+  const parts = hash.split('/');
+  if(parts[0] === 'category' && parts[1]){
+    const type = findCategoryBySlug(parts[1]);
+    if(type){ showProductPage(type, true); return; }
+  }
+  if(parts[0] === 'product' && parts[1] !== undefined && parts[2] !== undefined){
+    const type = findCategoryBySlug(parts[1]);
+    const idx = parseInt(parts[2], 10);
+    if(type && PRODUCTS[type] && PRODUCTS[type][idx]){ showProductDetail(type, idx, true); return; }
+  }
+  // unknown/broken hash — fall back to home
+  showHome(true);
+}
+
+window.addEventListener('hashchange', function(){
+  if(suppressHashUpdate) return;
+  handleRoute();
+});
 
 // flatten all products across all types for global search
 function allProductsFlat(){
@@ -1262,10 +1308,9 @@ document.addEventListener('DOMContentLoaded', function(){
   if(page){
     ['input','keyup','change'].forEach(evt => page.addEventListener(evt, () => handlePageSearch(page.value)));
   }
+  handleRoute();
 });
 </script>
 
-</body>
-</html>
 </body>
 </html>
